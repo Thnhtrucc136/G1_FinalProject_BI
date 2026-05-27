@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Quản Trị Bách Hóa Xanh</title>
+    <link rel="icon" type="image/webp" href="assets/Icon-Bach-Hoa-Xanh.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">
+            <img
+              src="assets/Icon-Bach-Hoa-Xanh.webp"
+              alt="Logo Bách Hóa Xanh"
+            />
+          </div>
+          <div>
+            <strong>Bách Hóa Xanh</strong>
+            <span>Admin Center</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Điều hướng quản trị">
+          <button class="nav-item active" type="button" data-view="overview">
+            <span class="nav-icon">⌂</span>
+            <span>Tổng quan</span>
+          </button>
+          <button class="nav-item" type="button" data-view="orders">
+            <span class="nav-icon">□</span>
+            <span>Đơn hàng</span>
+          </button>
+          <button class="nav-item" type="button" data-view="inventory">
+            <span class="nav-icon">▦</span>
+            <span>Kho hàng</span>
+          </button>
+          <button class="nav-item" type="button" data-view="branches">
+            <span class="nav-icon">⌾</span>
+            <span>Chi nhánh</span>
+          </button>
+          <button class="nav-item" type="button" data-view="customers">
+            <span class="nav-icon">◇</span>
+            <span>Khách hàng</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span>Hoạt động hôm nay</span>
+          <strong>1.286</strong>
+          <small>giao dịch đã ghi nhận</small>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Bảng điều khiển quản trị viên</p>
+            <h1>Vận hành bán lẻ theo thời gian thực</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <span>⌕</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Tìm đơn hàng, sản phẩm, chi nhánh"
+              />
+            </label>
+            <button
+              class="icon-button"
+              id="refreshBtn"
+              type="button"
+              title="Làm mới dữ liệu"
+            >
+              ↻
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p>Doanh thu tháng này</p>
+            <strong id="heroRevenue">18,42 tỷ</strong>
+            <span id="heroDelta">Tăng 12,8% so với tháng trước</span>
+          </div>
+          <div class="hero-visual" aria-label="Minh họa kệ hàng bách hóa">
+            <div class="store-aisle">
+              <div class="shelf shelf-top">
+                <span></span><span></span><span></span><span></span
+                ><span></span>
+              </div>
+              <div class="shelf shelf-mid">
+                <span></span><span></span><span></span><span></span
+                ><span></span>
+              </div>
+              <div class="shelf shelf-bottom">
+                <span></span><span></span><span></span><span></span
+                ><span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="filters" aria-label="Bộ lọc dashboard">
+          <div class="segmented" role="group" aria-label="Khoảng thời gian">
+            <button class="segment active" type="button" data-range="today">
+              Hôm nay
+            </button>
+            <button class="segment" type="button" data-range="week">
+              7 ngày
+            </button>
+            <button class="segment" type="button" data-range="month">
+              Tháng này
+            </button>
+          </div>
+          <select id="branchSelect" aria-label="Lọc chi nhánh">
+            <option value="all">Tất cả chi nhánh</option>
+            <option value="hcm">TP. Hồ Chí Minh</option>
+            <option value="dn">Đà Nẵng</option>
+            <option value="ct">Cần Thơ</option>
+          </select>
+        </section>
+
+        <section class="powerbi-panel panel">
+          <div class="panel-header">
+            <div>
+              <h2>Power BI Report</h2>
+              <p>Báo cáo phân tích từ Microsoft Power BI</p>
+            </div>
+            <button class="text-button" type="button" id="reloadPowerBIBtn">
+              Tải lại report
+            </button>
+          </div>
+          <div class="powerbi-frame" id="embedContainer">
+            <div class="powerbi-empty" id="powerBIEmpty">
+              <strong>Chưa có cấu hình Power BI</strong>
+              <span
+                >Mở file powerbi-config.js và điền iframeSrc hoặc embed
+                token.</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Chỉ số chính">
+          <article class="metric-card">
+            <span class="metric-label">Doanh thu</span>
+            <strong id="revenueMetric">2,84 tỷ</strong>
+            <small class="positive">+9,6%</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Đơn hàng</span>
+            <strong id="orderMetric">4.218</strong>
+            <small class="positive">+6,2%</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Tỷ lệ giao đúng hẹn</span>
+            <strong id="deliveryMetric">96,4%</strong>
+            <small class="positive">+1,8%</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Sắp hết hàng</span>
+            <strong id="stockMetric">38</strong>
+            <small class="warning">Cần xử lý</small>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Doanh thu theo ngày</h2>
+                <p>Dữ liệu mô phỏng theo bộ lọc đang chọn</p>
+              </div>
+              <button class="text-button" id="toggleChartBtn" type="button">
+                Chuyển dạng
+              </button>
+            </div>
+            <div
+              class="bar-chart"
+              id="barChart"
+              aria-label="Biểu đồ doanh thu"
+            ></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Danh mục bán chạy</h2>
+                <p>Tỷ trọng doanh thu theo nhóm hàng</p>
+              </div>
+            </div>
+            <div class="category-list" id="categoryList"></div>
+          </article>
+
+          <article class="panel table-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Đơn hàng mới</h2>
+                <p>Theo dõi xử lý và giao hàng</p>
+              </div>
+              <button class="text-button" type="button" id="exportBtn">
+                Xuất CSV
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Chi nhánh</th>
+                    <th>Giá trị</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Cảnh báo tồn kho</h2>
+                <p>Mặt hàng cần bổ sung trong ngày</p>
+              </div>
+            </div>
+            <div class="inventory-list" id="inventoryList"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client/dist/powerbi.min.js"></script>
+    <script src="powerbi-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
